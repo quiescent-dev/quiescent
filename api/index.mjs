@@ -2,7 +2,9 @@
 let app;
 
 export default async function handler(req, res) {
-  req.url = req.url.replace(/^/api(?=/|?|$)/, "") || "/";
+  if (req.url === "/api" || req.url.startsWith("/api/") || req.url.startsWith("/api?")) {
+    req.url = req.url.slice(4) || "/";
+  }
   const url = new URL(req.url, "http://localhost");
   if (url.pathname === "/" && url.searchParams.has("path")) {
     url.pathname = "/" + url.searchParams.get("path");
