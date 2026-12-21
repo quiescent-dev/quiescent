@@ -1,35 +1,43 @@
+PNPM := pnpm
+ifeq ($(VERCEL),1)
+PNPM := npx --yes pnpm@12.8.1
+INSTALL_FLAGS := --frozen-lockfile
+export VITE_WEB_BASE_URL := $(or $(WEB_ORIGIN),https://$(or $(VERCEL_PROJECT_PRODUCTION_URL),$(VERCEL_URL)))
+export VITE_API_BASE_URL := $(VITE_WEB_BASE_URL)/api
+endif
+
 .PHONY: install dev build build-api build-extension build-web test test-api test-extension test-web db-generate db-migrate lint format
 
 install:
-	pnpm install
+	$(PNPM) install $(INSTALL_FLAGS)
 
 # Run both development servers in parallel. Vite provides frontend HMR.
 dev:
-	pnpm --parallel --filter ./apps/web/api --filter ./apps/web/ui run dev
+	$(PNPM) --parallel --filter ./apps/web/api --filter ./apps/web/ui run dev
 
 build: build-api build-extension build-web
 
 build-api:
-	pnpm --filter ./apps/web/api build
+	$(PNPM) --filter ./apps/web/api exec tsc --noEmit false --outDir dist
 
 build-extension:
-	pnpm --filter ./apps/extension build
+	$(PNPM) --filter ./apps/extension build
 
 build-web:
-	pnpm --filter ./apps/web/ui build
+	$(PNPM) --filter ./apps/web/ui build
 
 test: test-api test-extension test-web
 
 test-api:
-	pnpm --filter ./apps/web/api test
+	$(PNPM) --filter ./apps/web/api test
 
 test-extension:
-	pnpm --filter ./apps/extension build
-	pnpm --filter ./apps/extension test
+	$(PNPM) --filter ./apps/extension build
+	$(PNPM) --filter ./apps/extension test
 
 test-web:
-	pnpm --filter ./apps/web/ui build
-	pnpm --filter ./apps/web/ui test
+	$(PNPM) --filter ./apps/web/ui build
+	$(PNPM) --filter ./apps/web/ui test
 
 db-generate:
 ifeq ($(strip $(NAME)),)
@@ -37,14 +45,14 @@ ifeq ($(strip $(NAME)),)
 	@exit 1
 
 else
-	pnpm --filter ./apps/web/api db:generate "$(NAME)"
+	$(PNPM) --filter ./apps/web/api db:generate "$(NAME)"
 endif
 
 db-migrate:
-	pnpm --filter ./apps/web/api db:migrate
+	$(PNPM) --filter ./apps/web/api db:migrate
 
 lint:
-	pnpm -r --if-present lint
+	$(PNPM) -r --if-present lint
 
 format:
-	pnpm -r --if-present lint:fix
+	$(PNPM) -r --if-present lint:fix
