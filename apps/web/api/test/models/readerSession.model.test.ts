@@ -267,6 +267,9 @@ describe("ReaderSessionModel", () => {
     const attempts = await Promise.all([save(first.id, update).expect(200), save(first.id, update).expect(200)]);
     for (const attempt of attempts) expect(attempt.body).toMatchObject({ ...position, progressRevision: 1 });
     await save(first.id, { ...update, progress: 10 }).expect(409);
+    expect((await resume()).body).toMatchObject({
+      id: first.id, ...position, progressRevision: 1, endedAt: null,
+    });
     const final = { ...position, scrollOffset: 200 };
     const finish = { ...final, revision: first.progressRevision, end: true };
     const ended = (await save(first.id, finish).expect(200)).body;
@@ -299,7 +302,8 @@ describe("ReaderSessionModel", () => {
     const library = (await authenticate(request(app).get(path)).expect(200)).body;
     expect(library).toHaveLength(2);
     expect(library[0]).toEqual({ id: resource.id, title: input.title, domain: input.sourceDomain, type: "article",
-      state: "reading", readingProgress: 45, createdAt: expect.any(String), lastOpenedAt: expect.any(String) });
+      state: "reading", readingProgress: 45, estimatedReadingMinutes: null,
+      createdAt: expect.any(String), lastOpenedAt: expect.any(String) });
     expect(library).toContainEqual(expect.objectContaining({ id: pdf.id, type: "pdf", lastOpenedAt: null }));
     await request(app).post(`/reader/resources/${resource.id}/resume`)
       .set("Authorization", `Bearer ${await createAccessToken(other.userId)}`).expect(404);

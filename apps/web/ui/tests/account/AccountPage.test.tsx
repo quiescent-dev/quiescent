@@ -204,7 +204,7 @@ describe("Account profile saving", () => {
     expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith("/auth/logout"))).toBe(false);
 
     fireEvent.click(logout);
-    expect(await screen.findByRole("heading", { name: "Welcome to Quiescent." })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Welcome back to Quiescent." })).toBeInTheDocument();
     expect(fetchMock.mock.calls.filter(([url]) => String(url).endsWith("/auth/logout"))).toHaveLength(1);
     expect(revokeObjectURL).toHaveBeenCalledExactlyOnceWith("blob:photo-preview");
   });
@@ -215,7 +215,7 @@ describe("Account profile saving", () => {
     fireEvent.click(screen.getByRole("button", { name: "Edit profile" }));
     fireEvent.click(screen.getByRole("button", { name: "Log out" }));
 
-    expect(await screen.findByRole("heading", { name: "Welcome to Quiescent." })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Welcome back to Quiescent." })).toBeInTheDocument();
     expect(confirm).not.toHaveBeenCalled();
   });
 
@@ -266,15 +266,13 @@ describe("Account profile saving", () => {
     rejectSession = true;
     fireEvent.click(screen.getByRole("button", { name: "Save profile" }));
 
-    expect(await screen.findByRole("heading", { name: "Welcome to Quiescent." })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Welcome back to Quiescent." })).toBeInTheDocument();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/login");
     expect(confirm).not.toHaveBeenCalled();
     expect(revokeObjectURL).toHaveBeenCalledExactlyOnceWith("blob:photo-preview");
 
     rejectSession = false;
-    // The login page keeps "Sign in" disabled until the Privacy Policy is accepted
-    fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.change(screen.getByLabelText("Email address"), { target: { value: originalUser.email } });
     fireEvent.change(screen.getByLabelText("Password"), { target: { value: "test-password" } });
     fireEvent.click(screen.getByRole("button", { name: "Sign in" }));

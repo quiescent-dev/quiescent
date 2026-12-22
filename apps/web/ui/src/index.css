@@ -7,6 +7,7 @@
 @import "@fontsource/cormorant-garamond/700.css";
 @import "../../../../shared/quiescent-palette.css";
 @import "./styles/workspace.css";
+@import "./styles/session-screen.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -152,14 +153,6 @@ body {
   }
 }
 
-.auth-shell {
-  display: grid;
-  min-height: 100vh;
-  place-items: center;
-  padding: 32px 20px;
-  background: var(--sidebar);
-}
-
 .auth-frame {
   width: min(100%, 420px);
 }
@@ -182,13 +175,6 @@ body {
   height: 34px;
   border-radius: 10px;
   object-fit: cover;
-}
-
-.auth-panel {
-  padding: 32px;
-  border: 1px solid var(--sidebar-border);
-  border-radius: 16px;
-  background: var(--card);
 }
 
 .auth-heading {
@@ -275,16 +261,6 @@ body {
 
 .auth-switch a:hover {
   color: var(--sidebar-accent-foreground);
-}
-
-@media (max-width: 480px) {
-  .auth-shell {
-    padding: 24px 16px;
-  }
-
-  .auth-panel {
-    padding: 26px 22px;
-  }
 }
 
 .q-theme-toggle {
@@ -510,105 +486,53 @@ body {
 }
 
 .signin-intro-content {
-  width: min(100%, 31rem);
+  width: min(100%, 25rem);
   margin-inline: auto;
 }
 
 .signin-intro-title {
-  max-width: 11ch;
+  max-width: 5.15em;
   margin: 0;
   color: var(--q-ink);
-  font: 600 clamp(3rem, 5vw, 5.25rem) / 0.97 "Cormorant Garamond", Garamond, Georgia, serif;
+  font: 600 clamp(3rem, 6.9vw, 5.5rem) / 1.06 "Cormorant Garamond", Garamond, Georgia, serif;
   letter-spacing: -0.035em;
 }
 
+.signin-intro-title mark {
+  margin-inline: -0.12em;
+  padding-inline: 0.12em;
+  background: #f5e7b0;
+  color: #1a2c4a;
+  white-space: nowrap;
+}
+
 .signin-intro-text {
-  max-width: 38ch;
-  margin: 1rem 0 0;
+  margin: 1.75rem 0 0;
   color: var(--q-text);
-  line-height: 1.6;
+  font-size: clamp(1rem, 2vw, 1.375rem);
 }
 
-.signin-preview {
-  position: relative;
-  margin-top: clamp(1.6rem, 4vh, 3rem);
-  border: 1px solid var(--q-rule);
-  border-radius: 0.85rem;
-  background: var(--q-surface);
-}
-
-.signin-preview-header,
-.signin-preview-footer {
-  display: flex;
+.signin-intro-text strong {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.8rem clamp(1rem, 2vw, 1.5rem);
-  color: var(--q-text);
-  font-size: 0.8125rem;
+  gap: 0.35em;
+  padding: 0.25em 0.55em;
+  border: 1px solid var(--q-field-rule);
+  border-radius: 0.4em;
+  color: var(--q-ink);
   font-weight: 600;
 }
 
-.signin-preview-header {
-  border-bottom: 1px solid var(--q-rule);
+.signin-intro-text svg {
+  color: var(--q-harbor);
 }
 
-.signin-preview-footer {
-  border-top: 1px solid var(--q-rule);
+.dark .signin-intro-text svg {
+  color: #f5e7b0;
 }
 
-.signin-preview-body {
-  padding: clamp(1rem, 3vw, 2rem);
-}
-
-.signin-preview-body h3 {
-  margin: 0;
-  color: var(--q-ink);
-  font: 600 clamp(1.65rem, 3vw, 2.35rem) / 1.04 "Cormorant Garamond", Garamond, Georgia, serif;
-}
-
-.signin-preview-body p {
-  margin: 0.8rem 0 0;
-  color: var(--q-text);
-  line-height: 1.6;
-}
-
-.signin-preview-body mark {
-  padding: 0.12em 0.2em;
-  background: var(--q-hl);
-  color: var(--q-ink);
-}
-
-.signin-preview-progress {
-  flex: 1;
-  min-width: 2rem;
-}
-
-.signin-preview-progress [data-slot="progress-track"] {
-  height: 0.4rem;
-  border-radius: 1rem;
-  background: var(--q-rule);
-}
-
-.signin-preview-progress [data-slot="progress-indicator"] {
-  background: var(--q-harbor);
-}
-
-.signin-preview-percent {
-  font-variant-numeric: tabular-nums;
-}
-
-.signin-preview-saved {
-  position: absolute;
-  right: 0.65rem;
-  bottom: -0.9rem;
-  padding: 0.35rem 0.7rem;
-  border: 1px solid var(--q-rule);
-  border-radius: 0.6rem;
-  background: var(--q-later-bg);
-  color: var(--q-later);
-  font-size: 0.8125rem;
-  font-weight: 600;
+.signin-page.dark .signin-panel {
+  background: color-mix(in srgb, var(--q-ink) 10%, var(--q-surface));
 }
 
 .signin-panel {
@@ -621,10 +545,45 @@ body {
   width: min(100%, 27rem);
 }
 
+.signin-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  margin-block: 1.5rem;
+  padding: 0.25rem;
+  border-radius: 0.65rem;
+  background: var(--q-sidebar);
+}
+
+.signin-tab {
+  padding: 0.625rem 0.375rem;
+  border-radius: 0.5rem;
+  color: var(--q-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.signin-tab:hover {
+  color: var(--q-ink);
+}
+
+.signin-tab[aria-current="page"] {
+  background: var(--q-surface);
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--q-ink) 12%, transparent);
+  color: var(--q-ink);
+}
+
+.dark .signin-tab[aria-current="page"] {
+  background: color-mix(in srgb, var(--q-ink) 32%, var(--q-surface));
+  color: white;
+}
+
 .signin-card h1 {
+  text-wrap: balance;
   margin: 0 0 0.35rem;
   color: var(--q-ink);
-  font: 700 clamp(2.5rem, 4.25vw, 3.65rem) / 1.05 "Cormorant Garamond", Garamond, Georgia, serif;
+  font: 700 clamp(2.5rem, 5vw, 3.35rem) / 1.05 "Cormorant Garamond", Garamond, Georgia, serif;
   letter-spacing: -0.03em;
 }
 
@@ -656,16 +615,36 @@ body {
 }
 
 .signin-agree a {
+  white-space: nowrap;
   color: var(--q-harbor);
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
 
-.signin-hint {
-  margin: 0 0 0.75rem;
+.signin-switch {
+  margin-top: 1.25rem;
+  text-align: center;
   color: var(--q-text);
-  font-size: 0.875rem;
+}
+
+.signin-switch a {
+  margin-inline-start: 0.25em;
+  font-weight: 600;
+}
+
+.signin-switch a,
+.signin-hint a {
+  color: var(--q-harbor);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.signin-hint {
+  margin: 1.25rem 0 0;
+  color: var(--q-text);
+  font-size: 0.8125rem;
+  line-height: 1.6;
 }
 
 .signin-action {
@@ -706,7 +685,7 @@ body {
 
 .signin-form {
   display: grid;
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
 /* Font size set here too, so the Password label (inside .auth-field) matches Email address */
@@ -716,38 +695,35 @@ body {
   font-weight: 600;
 }
 
-/* "New to Quiescent? Create an account" reuses .auth-switch; give it this page's palette */
-.signin-card .auth-switch {
-  color: var(--q-text);
+/* The consent sentence sits inside the form but reads as body text, not a field label */
+.signin-form .signin-agree label {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
 }
 
-.signin-card .auth-switch a {
-  color: var(--q-harbor);
-}
-
-.signin-card .auth-switch a:hover {
-  color: var(--q-ink);
-}
-
-.signin-form input {
+/* Text fields only; the consent checkbox keeps its .signin-agree size */
+.signin-form input:not([type="checkbox"]) {
   height: 3rem;
   padding: 0.5rem 0.75rem;
   border-color: var(--q-field-rule);
   border-radius: 0.5rem;
-  background: color-mix(in oklab, var(--q-surface) 70%, transparent);
+  background: var(--q-surface);
   color: var(--q-ink);
   font-size: 1rem;
 }
 
-.signin-form input::placeholder {
+.signin-form input:not([type="checkbox"])::placeholder {
   color: var(--q-muted);
 }
 
-.signin-form input:focus-visible {
+.signin-form input:not([type="checkbox"]):focus-visible {
   border-color: var(--q-ink);
-  box-shadow: 0 0 0 2px color-mix(in oklab, var(--q-ink) 15%, transparent);
+  outline-offset: 0;
+  box-shadow: none;
 }
 
+.signin-form .auth-field,
 .signin-form .signin-action {
   margin-top: 0.25rem;
 }
@@ -772,6 +748,17 @@ body {
   }
 }
 
+@media (max-width: 360px) {
+  .signin-home {
+    gap: 0.4rem;
+    font-size: 1.5rem;
+  }
+
+  .signin-back {
+    font-size: 0.8125rem;
+  }
+}
+
 .signin-collects {
   padding: 16px 18px;
   border-radius: 10px;
@@ -783,18 +770,19 @@ body {
   margin: 0;
 }
 
+/* "How Quiescent uses your data" is kept 30% smaller than the form so it stays secondary */
 .signin-details {
   margin-bottom: 0.75rem;
-  border-radius: 10px;
+  border-radius: 7px;
   background: color-mix(in oklab, var(--q-celadon) 55%, var(--q-surface));
 }
 
 .signin-details > summary {
-  padding: 16px 18px;
-  border-radius: 10px;
+  padding: 11px 13px;
+  border-radius: 7px;
   color: var(--q-ink);
   cursor: pointer;
-  font-size: 17px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -804,22 +792,42 @@ body {
 }
 
 .signin-details .signin-collects {
-  padding-top: 0;
+  padding: 0 13px 11px;
   background: transparent;
+  font-size: 11px;
 }
 
 .signin-collects p:last-child {
-  margin-top: 10px;
+  margin-top: 7px;
   color: var(--q-text);
 }
 
 .signin-collects ul {
-  margin: 6px 0 0;
-  padding-left: 22px;
+  list-style-type: none;
+  margin: 4px 0 0;
   color: var(--q-text);
-  list-style: disc;
 }
 
 .signin-collects li::marker {
   color: var(--q-ink);
+  position: relative;
+  padding-left: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.recovery-link {
+  color: var(--q-harbor);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.recovery-link:hover {
+  color: var(--q-ink);
+}
+
+.recovery-return {
+  display: inline-block;
+  margin-top: 1.25rem;
 }

@@ -4,6 +4,7 @@ import { S3Client } from "@aws-sdk/client-s3";
 import sharp from "sharp";
 
 import { AppError, HttpStatus } from "../errors/appError.js";
+import { getAwsCredentials } from "../utils/aws-credentials.js";
 import { createS3Storage, type S3Storage } from "../storage/s3.storage.js";
 
 export const PHOTO_MAX_SIZE_BYTES = 10 * 1024 * 1024;
@@ -188,7 +189,8 @@ function createPhotoStorage(): S3Storage {
   if (!region || !bucket) {
     throw new Error("AWS_REGION and S3_PHOTO_BUCKET are required for photo storage");
   }
-  return createS3Storage(new S3Client({ region }), bucket);
+  const credentials = getAwsCredentials();
+  return createS3Storage(new S3Client({ region, credentials }), bucket);
 }
 
 /** Decode the full image and confirm its type, dimensions, and single-frame policy. */
